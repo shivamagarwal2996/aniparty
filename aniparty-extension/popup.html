@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        font-family: "Inter", system-ui, sans-serif;
+        color: #e8e8ff;
+      }
+      body {
+        margin: 0;
+        width: 280px;
+        background: radial-gradient(circle at top, #6c63ff, #181830 65%);
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .card {
+        width: 100%;
+        background: rgba(15, 16, 40, 0.85);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #d1d5ff;
+      }
+      label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #a6a8cf;
+      }
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        color: #f7f7ff;
+        font-size: 13px;
+      }
+      input:focus {
+        outline: 2px solid #7f78ff;
+        border-color: transparent;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 4px;
+        background: linear-gradient(135deg, #a855f7, #6366f1);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+      }
+      button:hover {
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.5);
+        transform: translateY(-1px);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      #status {
+        margin-top: 4px;
+        font-size: 11px;
+        text-align: center;
+        color: #fcd34d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="title">AniParty</div>
+        <div class="badge">Sync &amp; chat</div>
+      </div>
+      <div>
+        <label for="serverUrl">Server URL</label>
+        <input
+          id="serverUrl"
+          type="text"
+          placeholder="https://your-tunnel.ngrok-free.app"
+        />
+      </div>
+      <div>
+        <label for="roomId">Room ID</label>
+        <input id="roomId" type="text" placeholder="friends-night" />
+      </div>
+      <button id="connectBtn">Connect &amp; Sync</button>
+      <div id="status">Not connected</div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

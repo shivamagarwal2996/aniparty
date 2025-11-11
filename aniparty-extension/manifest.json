@@ -1,0 +1,43 @@
+{
+    "manifest_version": 3,
+    "name": "AniParty",
+    "version": "1.0",
+    "description": "Watch anime together",
+    "permissions": ["storage", "scripting", "activeTab"],
+    "host_permissions": [
+      "*://*.crunchyroll.com/*",
+      "*://static.crunchyroll.com/*",
+      "*://vilos.crunchyroll.com/*",
+      "*://*.ngrok-free.app/*",
+      "*://*.ngrok.io/*",
+      "*://*.youtube.com/*",
+      "*://youtu.be/*"
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+      }
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "*://*.crunchyroll.com/*",
+          "*://static.crunchyroll.com/*",
+          "*://vilos.crunchyroll.com/*",
+          "*://*.ngrok-free.app/*",
+          "*://*.ngrok.io/*",
+          "*://*.youtube.com/*",
+          "*://youtu.be/*"
+        ],
+        "js": ["content.js"],
+        "all_frames": true
+      }
+    ],
+    "background": {
+      "service_worker": "background.js"
+    }
+  }
+  
